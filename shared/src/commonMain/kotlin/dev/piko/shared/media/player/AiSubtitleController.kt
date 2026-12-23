@@ -1188,7 +1188,7 @@ class AiSubtitleController(
         private const val SEEK_FORWARD_JUMP_MS = 30_000L
         private const val PACE_TICK_MS = 30L
         private const val OVERLAY_TICK_MS = 100L
-        private const val MAX_TRANSIENT_RETRIES = 3
-        private val TRANSIENT_RETRY_BACKOFF_MS = longArrayOf(1_500L, 3_000L, 5_000L)
+        private const val MAX_TRANSIENT_RETRIES = 8
+        private val TRANSIENT_RETRY_BACKOFF_MS = longArrayOf(1_500L, 3_000L, 5_000L, 5_000L, 8_000L, 8_000L, 10_000L, 10_000L)
     }
 }
