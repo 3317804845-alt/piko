@@ -876,7 +876,7 @@ class AiSubtitleController(
                     if (hasPendingSeek()) break
                     val raw = ctx.pcmReader.readFrame()
                     if (raw == null) {
-                        ctx.eofReached = true
+                        ctx.pcmReader.seekTo(ctx.scannedUntilMs)
                         break
                     }
                     val isSpeech = ctx.vadGate.evaluateFrame(raw.pcm)
@@ -1185,7 +1185,7 @@ class AiSubtitleController(
         private const val SMART_HOLD_SCAN_MS = 3_000L          // 落点后 3s 均无声即刻 0 等待放行
         private const val SEEK_DEBOUNCE_MS = 200L
         private const val SEEK_BACK_TOLERANCE_MS = 600L
-        private const val SEEK_FORWARD_JUMP_MS = 2_500L
+        private const val SEEK_FORWARD_JUMP_MS = 30_000L
         private const val PACE_TICK_MS = 30L
         private const val OVERLAY_TICK_MS = 100L
         private const val MAX_TRANSIENT_RETRIES = 3
