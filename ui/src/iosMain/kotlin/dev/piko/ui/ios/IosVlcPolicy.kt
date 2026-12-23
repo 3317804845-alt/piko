@@ -4,7 +4,7 @@ import kotlin.math.abs
 
 internal fun prefersIosVlc(name: String): Boolean =
     name.substringAfterLast('.', "").lowercase() in
-        setOf("mkv", "webm", "avi", "wmv", "flv", "rm", "rmvb", "vob")
+        setOf("mkv", "webm", "avi", "wmv", "flv", "rm", "rmvb", "vob", "mp4", "mov", "m4v", "ts", "m2ts", "mts")
 
 // AVFoundation format/decoder failures, not authentication, network or general I/O failures.
 internal fun isIosVlcFallbackError(domain: String?, code: Long): Boolean =
