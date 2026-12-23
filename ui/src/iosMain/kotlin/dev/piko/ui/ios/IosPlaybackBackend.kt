@@ -536,7 +536,7 @@ internal class IosPlaybackBackend(
         val target = vlcTarget ?: return false
         val engine = when (target) {
             is PlaybackTarget.LocalFile -> IosVlcBridge.create(target.path, true)
-            is PlaybackTarget.Url -> if (target.isMpegTsTranscode) null else IosVlcBridge.create(target.url, false)
+            is PlaybackTarget.Url -> IosVlcBridge.create(target.url, false)
         } ?: return false
         triedVlc = true
         pollJob?.cancel()
